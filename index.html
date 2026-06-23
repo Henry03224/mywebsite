@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Set Up - Sorted Layout</title>
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --price-color: #d63031;
+            --bg-color: #f5f6fa;
+            --card-bg: #ffffff;
+            --text-color: #2d3436;
+            --banner-gradient: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 0 0 24px 0;
+        }
+
+        /* --- 1. BANNER SA PINAKATAAS --- */
+        .top-banner {
+            width: 100%;
+            max-width: 380px;
+            background: var(--banner-gradient);
+            color: #ffffff;
+            padding: 24px 16px;
+            text-align: center;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .banner-tag {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .top-banner h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .top-banner p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* --- 2. CATEGORY TABS (GITNA) --- */
+        .category-container {
+            width: 100%;
+            max-width: 380px;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 8px;
+            margin-bottom: 16px;
+            gap: 8px;
+        }
+
+        .category-tab {
+            flex: 1;
+            background-color: #e0e0e0;
+            color: #666;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .category-tab.active {
+            background-color: #111111;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* --- 3. AUTO SLIDER CARD (PINAKABABA) --- */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            overflow: hidden;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            touch-action: pan-y;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            width: 400%;
+        }
+
+        .solar-card {
+            width: 25%;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+
+        .title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .price {
+            color: var(--price-color);
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        /* Component Grid Tags */
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .component-tag {
+            background: #e8f5e9;
+            color: #1b5e20;
+            font-size: 0.75rem;
+            padding: 6px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+            border: 1px solid #c8e6c9;
+        }
+
+        .specs-list {
+            list-style: none;
+            margin-bottom: 16px;
+        }
+
+        .specs-list li {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            line-height: 1.3;
+        }
+
+        .specs-list li::before {
+            content: "✓";
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        .benefits-section {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .benefits-section h4 {
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+            color: var(--primary-color);
+        }
+
+        .benefits-list {
+            list-style-type: disc;
+            margin-left: 16px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. BANNER SA PINAKATAAS -->
+    <div class="top-banner">
+        <span class="banner-tag">Affordable Solar Energy</span>
+        <h2>Solar Set Up Promo</h2>
+        <p>⚡ Iwas brownout at tipid sa buwanang kuryente!</p>
+    </div>
+
+    <!-- 2. MGA CATEGORY TABS SA GITNA -->
+    <div class="category-container">
+        <button class="category-tab active" onclick="currentSlide(0)">SET A1</button>
+        <button class="category-tab" onclick="currentSlide(1)">SET A2</button>
+        <button class="category-tab" onclick="currentSlide(2)">SET B1</button>
+        <button class="category-tab" onclick="currentSlide(3)">SET A3</button>
+    </div>
+
+    <!-- 3. MAIN CAROUSEL SA PINAKABABA -->
+    <div class="slider-container" id="sliderContainer">
+        <div class="slider-wrapper" id="sliderWrapper">
+            
+            <!-- SET A1 -->
+            <div class="solar-card">
+                <div class="title">0.55 kW peak 12v system Solar Set Up</div>
+                <div class="price">₱34,500</div>
+                
+                <div class="component-grid">
+                    <div class="component-tag">☀️ 550W Panel</div>
+                    <div class="component-tag">🔋 100Ah Gel</div>
+                    <div class="component-tag">⚡ 1kW Inverter</div>
+                    <div class="component-tag">⚙️ 40A MPPT</div>
+                </div>
+
+                <ul class="specs-list">
+                    <li>550w Solar Panel (1 pc)</li>
+                    <li>12v 100Ah Gel Battery (1 pc)</li>
+                    <li>1 Kw, 12v Toroidal pure sine wave Inverter</li>
+                    <li>40A MPPT Charge Controller</li>
+                    <li>With complete accessories</li>
+                </ul>
+                <div class="benefits-section">
+                    <h4>Benefits:</h4>
+                    <ul class="benefits-list">
+                        <li>Light bulbs</li>
+                        <li>Charges laptops</li>
+                        <li>Electric fans</li>
+                        <li>Tv</li>
+                        <li>Charges phones</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SET A2 -->
+            <div class="solar-card">
+                <div class="title">0.55 kW peak 12v system Solar Set Up</div>
+                <div class="price">₱37,500</div>
+                
+                <div class="component-grid">
+                    <div class="component-tag">☀️ 550W Panel</div>
+                    <div class="component-tag">🔋 150Ah Gel</div>
+                    <div class="component-tag">⚡ 1kW Inverter</div>
+                    <div class="component-tag">⚙️ 40A MPPT</div>
+                </div>
+
+                <ul class="specs-list">
+                    <li>550w Solar Panel (1 pc)</li>
+                    <li>12v 150Ah Gel Battery (1 pc)</li>
+                    <li>1 Kw, 12v Toroidal pure sine wave Inverter</li>
+                    <li>40A MPPT Charge Controller</li>
+                    <li>With complete accessories</li>
+                </ul>
+                <div class="benefits-section">
+                    <h4>Benefits:</h4>
+                    <ul class="benefits-list">
+                        <li>Light bulbs</li>
+                        <li>Charges laptops</li>
+                        <li>Electric fans 24hrs</li>
+                        <li>Tv</li>
+                        <li>Charges phones</li>
+                        <li>Large battery - Used longer at night</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SET B1 -->
+            <div class="solar-card">
+                <div class="title">0.55 kW peak 24v system Solar Set Up</div>
+                <div class="price">₱42,500</div>
+                
+                <div class="component-grid">
+                    <div class="component-tag">☀️ 550W Panel</div>
+                    <div class="component-tag">🔋 2x 100Ah</div>
+                    <div class="component-tag">⚡ 24v Inverter</div>
+                    <div class="component-tag">⚙️ 40A MPPT</div>
+                </div>
+
+                <ul class="specs-list">
+                    <li>550w Solar Panel (1 pcs)</li>
+                    <li>12v 100Ah Gel Battery (2pcs)</li>
+                    <li>1 kw, 24v pure sine wave Inverter</li>
+                    <li>40A MPPT Charge Controller</li>
+                    <li>Other accessories</li>
+                </ul>
+                <div class="benefits-section">
+                    <h4>Benefits:</h4>
+                    <ul class="benefits-list">
+                        <li>Light bulbs</li>
+                        <li>Charges laptops</li>
+                        <li>Electric fan 24hrs</li>
+                        <li>Tv</li>
+                        <li>Charges phones</li>
+                        <li>Videoke</li>
+                        <li>Large battery - Used longer at night</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SET A3 -->
+            <div class="solar-card">
+                <div class="title">0.55 kW peak 12v system Solar Set Up</div>
+                <div class="price">₱30,000</div>
+                
+                <div class="component-grid">
+                    <div class="component-tag">☀️ 550W Panel</div>
+                    <div class="component-tag">🔋 100Ah Gel</div>
+                    <div class="component-tag">⚡ Peyto Inv.</div>
+                    <div class="component-tag">⚙️ 40A MPPT</div>
+                </div>
+
+                <ul class="specs-list">
+                    <li>550w Solar Panel (1 pc)</li>
+                    <li>12v 100Ah Gel Battery (1 pc)</li>
+                    <li>1 Kw, 12v Peyto pure sine wave Inverter</li>
+                    <li>40A MPPT Charge Controller</li>
+                    <li>With complete accessories</li>
+                </ul>
+                <div class="benefits-section">
+                    <h4>Benefits:</h4>
+                    <ul class="benefits-list">
+                        <li>Light bulbs</li>
+                        <li>Charges laptops</li>
+                        <li>Electric fans</li>
+                        <li>Tv</li>
+                        <li>Charges phones</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const wrapper = document.getElementById('sliderWrapper');
+        const tabs = document.querySelectorAll('.category-tab');
+        const container = document.getElementById('sliderContainer');
+        
+        let currentIndex = 0;
+        const totalSlides = 4;
+        const slideInterval = 3500; 
+        let autoSlideTimer;
+
+        let startX = 0;
+        let endX = 0;
+
+        // Binago para i-update pati ang active state ng buttons sa taas
+        function updateSlider() {
+            wrapper.style.transform = `translateX(-${currentIndex * 25}%)`;
+            tabs.forEach((tab, index) => {
+                tab.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        function startAutoSlide() {
+            autoSlideTimer = setInterval(nextSlide, slideInterval);
+        }
+
+        function stopAutoSlide() {
+            clearInterval(autoSlideTimer);
+        }
+
+        function currentSlide(index) {
+            stopAutoSlide();
+            currentIndex = index;
+            updateSlider();
+            startAutoSlide();
+        }
+
+        // SWIPE DETECTOR PARA SA MOBILE SWIPING
+        container.addEventListener('touchstart', (e) => {
+            stopAutoSlide();
+            startX = e.touches[0].clientX;
+        }, { passive: true });
+
+        container.addEventListener('touchend', (e) => {
+            endX = e.changedTouches[0].clientX;
+            handleSwipe();
+            startAutoSlide();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const threshold = 50;
+            if (startX - endX > threshold) {
+                nextSlide();
+            } else if (endX - startX > threshold) {
+                prevSlide();
+            }
+        }
+
+        container.addEventListener('mouseenter', stopAutoSlide);
+        container.addEventListener('mouseleave', startAutoSlide);
+
+        startAutoSlide();
+    </script>
+</body>
+</html>
